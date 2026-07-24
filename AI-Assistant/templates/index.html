@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+<h1>AI Assistant</h1>
+
+<form method="POST">
+
+<select name="action">
+<option value="question">Answer Question</option>
+<option value="summary">Summarize Text</option>
+<option value="story">Generate Story</option>
+</select>
+
+<textarea name="user_input" placeholder="Enter your text"></textarea>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<h3>Response</h3>
+
+<p>{{ response }}</p>
+
+<form action="/feedback" method="POST">
+
+<button name="feedback" value="Helpful">Helpful</button>
+
+<button name="feedback" value="Not Helpful">Not Helpful</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
